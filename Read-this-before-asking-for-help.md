@@ -14,10 +14,10 @@ If you see this error in Home Assistant log from the old API, this is a sure sig
 
 > DEBUG (MainThread) [teslajsonpy.connection] 403: {"response":null,"error":"Tesla Vehicle Command Protocol required, please refer to the documentation here: https://developer.tesla.com/docs/fleet-api#2023-10-09-rest-api-vehicle-commands-endpoint-deprecation-warning","error_description":""}
 
-### Can I use this with Nabu Casa?
+### Can I use Nabu Casa?
 No, because they don't allow enough control over the networking. 
 
-### Can I use this with CloudFlare Argo Tunnel?
+### Can I use CloudFlare Argo Tunnel?
 Yes. Search this repo, some users have written guides.
 
 ### Can I use this without HAOS, i.e. Home Assistant core or docker install?
