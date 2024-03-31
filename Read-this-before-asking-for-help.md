@@ -28,8 +28,7 @@ This was tested with a 2021 Model 3 in the United States.  Other regions may req
 ### Troubleshooting steps
 - Enable debug logging on both the addon and the Tesla integration.
 - If you change your domain or Client ID and need to start over, delete the files in `/share/nginx_proxy/nginx_tesla.conf` and `/share/tesla/` so it starts with a clean slate.  Then turn on `regenerate_auth` setting and restart the addon.
-
-If you have an unusual SSL setup, you may need to customize the config file at `/share/nginx_proxy/nginx_tesla.conf`.  The only purpose of this file is to host the static public key.
+- If you have an unusual SSL setup, you may need to customize the config file at `/share/nginx_proxy/nginx_tesla.conf`.  The only purpose of this file is to host the static public key.
 
 ## Common errors and potential causes
 
