@@ -18,12 +18,11 @@ If you have an unusual SSL setup, you may need to customize the config file at `
 - If you're using an exotic TLD such as `.click` it might not be allowed by Tesla. See [here](https://github.com/teslamotors/vehicle-command/issues/159).
 - Your SSL certificate is signed by a Root CA not trusted by Tesla. 
 - Your public key is not accessible at the well-known endpoint. See below issue.
-- You just need to wait a few hours for DNS to propagate.
-
+- You might need to wait a few hours for DNS to propagate
 
 ### Fix public key before proceeding
 - Use tools like https://dnschecker.org and https://ifconfig.me to verify that your domain resolves to your public IP address. If that doesn't work, there may be a problem with your domain registrar or name servers, or you might just need to wait a few hours for DNS propagation.
-- Use `dig` from inside Home Assistant to verify it also resolves to the same public IP address. If it resolves externally but not internally, it may be a problem with NAT loopback on your router.  Or you might need to restart Home Assistant because it has a stale cache.  Try `ha dns restart`.
+- Use `dig` from inside Home Assistant to verify it also resolves to the same public IP address. If it resolves externally but not internally, it may be a problem with NAT loopback on your router. Or you might need to restart Home Assistant because it has a stale cache.  Try `ha dns restart`. Or you might just need to reboot and wait a few hours for it to propagate.
 - If DNS is okay, and you're getting some HTTP error such as 404, check Nginx log to find out why.
 - Use the "test public key" button in the Web UI. On iOS this will cause a dialog about "trying to download a configuration profile" because it incorrectly identifies the public key as such. On a desktop browser it should display the file contents like this:
   ```
