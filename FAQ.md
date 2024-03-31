@@ -1,8 +1,27 @@
-### How do I know if I need to use this proxy?
+## FAQ
 
-You may see this error in Home Assistant log:
+### Which vehicles does this support?
+According to Tesla:
+> Pre-2021 Model S and X vehicles do not support this new protocol. [Fleet API](https://developer.tesla.com/docs/tesla-fleet-api#fleet-api) will continue to work on these vehicles.
+
+This is expected to work with all other Tesla vehicles.  The Fleet API rollout is gradual, so even if the old Owner API works for you now, it may stop working in the near future.
+
+This has been tested with:
+- 2021 Model 3 in United States
+- 2023 Model 3 in Europe.
+
+If you see this error in Home Assistant log from the old API, this is a sure sign you need to start using the proxy.  There may be other types of error message too.
 
 > DEBUG (MainThread) [teslajsonpy.connection] 403: {"response":null,"error":"Tesla Vehicle Command Protocol required, please refer to the documentation here: https://developer.tesla.com/docs/fleet-api#2023-10-09-rest-api-vehicle-commands-endpoint-deprecation-warning","error_description":""}
+
+### Can I use this with Nabu Casa?
+No, because they don't allow enough control over the networking.
+
+### Can I use this with CloudFlare Argo Tunnel?
+Yes. Search this repo, some users have written guides.
+
+### Can I use this without HAOS, i.e. Home Assistant core or docker install?
+Yes but the configuration is more complicated. Please contribute a Wiki page if you figure it out. There is a description in README.md explaining how I run this in a dev container.
 
 This was tested with a 2021 Model 3 in the United States.  Other regions may require different endpoints.
 
