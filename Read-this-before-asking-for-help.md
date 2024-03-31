@@ -20,6 +20,9 @@ No, because they don't allow enough control over the networking.
 ### Can I use CloudFlare Argo Tunnel?
 Yes. Search this repo, some users have written guides.
 
+### Can I use DuckDNS?
+Yes, it will work the same as any other DNS provider.
+
 ### Can I use this without HAOS, i.e. Home Assistant core or docker install?
 Yes but the configuration is more complicated. Please contribute a Wiki page if you figure it out. There is a description in README.md explaining how I run this in a dev container.
 
