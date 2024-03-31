@@ -4,14 +4,13 @@ You may see this error in Home Assistant log:
 
 > DEBUG (MainThread) [teslajsonpy.connection] 403: {"response":null,"error":"Tesla Vehicle Command Protocol required, please refer to the documentation here: https://developer.tesla.com/docs/fleet-api#2023-10-09-rest-api-vehicle-commands-endpoint-deprecation-warning","error_description":""}
 
+This was tested with a 2021 Model 3 in the United States.  Other regions may require different endpoints.
+
 ### Troubleshooting steps
 - Enable debug logging on both the addon and the Tesla integration.
-- If you change your domain or Client ID and need to start over, delete `/share/nginx_proxy/nginx_tesla.conf` and `/share/tesla/` so it starts with a clean slate.  Then turn on `regenerate_auth` setting and restart the addon.
+- If you change your domain or Client ID and need to start over, delete the files in `/share/nginx_proxy/nginx_tesla.conf` and `/share/tesla/` so it starts with a clean slate.  Then turn on `regenerate_auth` setting and restart the addon.
 
-
-You should have a config file at `/share/nginx_proxy/nginx_tesla.conf` that hosts the static public key file.  You may need to modify this file depending on your SSL config.  
-
-This was tested with a 2021 Model 3 in the United States.  Other regions may require different endpoints.
+If you have an unusual SSL setup, you may need to customize the config file at `/share/nginx_proxy/nginx_tesla.conf`.  The only purpose of this file is to host the static public key.
 
 ## Common errors and potential causes
 
@@ -23,7 +22,7 @@ This was tested with a 2021 Model 3 in the United States.  Other regions may req
 
 
 ### Fix public key before proceeding
-- Use tools like `https://dnschecker.org` to verify that your domain resolves to your public IP address. If that doesn't work, there may be a problem with your domain registrar or name servers, or you might just need to wait a few hours for DNS propagation.
+- Use tools like https://dnschecker.org and https://ifconfig.me to verify that your domain resolves to your public IP address. If that doesn't work, there may be a problem with your domain registrar or name servers, or you might just need to wait a few hours for DNS propagation.
 - Use `dig` from inside Home Assistant to verify it also resolves to the same public IP address. If it resolves externally but not internally, it may be a problem with NAT loopback on your router.  Or you might need to restart Home Assistant because it has a stale cache.  Try `ha dns restart`.
 - If DNS is okay, and you're getting some HTTP error such as 404, check Nginx log to find out why.
 - Use the "test public key" button in the Web UI. On iOS this will cause a dialog about "trying to download a configuration profile" because it incorrectly identifies the public key as such. On a desktop browser it should display the file contents like this:
