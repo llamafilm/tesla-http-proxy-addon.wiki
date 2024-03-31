@@ -2,7 +2,7 @@
 
 ### Which vehicles does this support?
 According to Tesla:
-> Pre-2021 Model S and X vehicles do not support this new protocol. [Fleet API](https://developer.tesla.com/docs/tesla-fleet-api#fleet-api) will continue to work on these vehicles.
+> Owner API will stop working as vehicles begin requiring end-to-end command authentication. Pre-2021 Model S and X vehicles do not support this new protocol. [Fleet API](https://developer.tesla.com/docs/tesla-fleet-api#fleet-api) will continue to work on these vehicles.
 
 This is expected to work with all other Tesla vehicles.  The Fleet API rollout is gradual, so even if the old Owner API works for you now, it may stop working in the near future.
 
@@ -15,7 +15,7 @@ If you see this error in Home Assistant log from the old API, this is a sure sig
 > DEBUG (MainThread) [teslajsonpy.connection] 403: {"response":null,"error":"Tesla Vehicle Command Protocol required, please refer to the documentation here: https://developer.tesla.com/docs/fleet-api#2023-10-09-rest-api-vehicle-commands-endpoint-deprecation-warning","error_description":""}
 
 ### Can I use this with Nabu Casa?
-No, because they don't allow enough control over the networking.
+No, because they don't allow enough control over the networking. 
 
 ### Can I use this with CloudFlare Argo Tunnel?
 Yes. Search this repo, some users have written guides.
@@ -56,3 +56,6 @@ This may appear in the addon output if they key has not been enrolled in the veh
 
 ### login_required
 This usually means your refresh token has already been used. Unlike the old Owner API, refresh tokens may only be used once.  There is currently a bug in the Tesla integration reauth config flow which causes this. The solution is to delete the integration and add it back.
+
+### Unable to grant vehicle access to a third party at this time
+This may happen if you are not the owner of the vehicle.  See [this issue](https://github.com/teslamotors/vehicle-command/issues/203).
