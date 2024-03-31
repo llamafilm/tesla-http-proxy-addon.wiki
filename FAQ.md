@@ -4,11 +4,38 @@ You may see this error in Home Assistant log:
 
 > DEBUG (MainThread) [teslajsonpy.connection] 403: {"response":null,"error":"Tesla Vehicle Command Protocol required, please refer to the documentation here: https://developer.tesla.com/docs/fleet-api#2023-10-09-rest-api-vehicle-commands-endpoint-deprecation-warning","error_description":""}
 
+### Troubleshooting steps
+- Enable debug logging on both the addon and the Tesla integration.
+- If you change your domain or Client ID and need to start over, delete `/share/nginx_proxy/nginx_tesla.conf` and `/share/tesla/` so it starts with a clean slate.  Then turn on `regenerate_auth` setting and restart the addon.
+
+
+You should have a config file at `/share/nginx_proxy/nginx_tesla.conf` that hosts the static public key file.  You may need to modify this file depending on your SSL config.  
+
+This was tested with a 2021 Model 3 in the United States.  Other regions may require different endpoints.
 
 ## Common errors and potential causes
 
 ### Invalid domain. Domain must be registered with a certificate authority.
-- If you're using an exotic TLD it might not be allowed by Tesla
-- Your SSL certificate is invalid or signed by a Root CA not trusted by Tesla
-- Your public key is not accessible at the well-known endpoint
-- You just need to wait a few hours for DNS to propagate
+- If you're using an exotic TLD such as `.click` it might not be allowed by Tesla. See [here](https://github.com/teslamotors/vehicle-command/issues/159).
+- Your SSL certificate is signed by a Root CA not trusted by Tesla. 
+- Your public key is not accessible at the well-known endpoint. See below issue.
+- You just need to wait a few hours for DNS to propagate.
+
+
+### Fix public key before proceeding
+- Use tools like `https://dnschecker.org` to verify that your domain resolves to your public IP address. If that doesn't work, there may be a problem with your domain registrar or name servers, or you might just need to wait a few hours for DNS propagation.
+- Use `dig` from inside Home Assistant to verify it also resolves to the same public IP address. If it resolves externally but not internally, it may be a problem with NAT loopback on your router.  Or you might need to restart Home Assistant because it has a stale cache.  Try `ha dns restart`.
+- If DNS is okay, and you're getting some HTTP error such as 404, check Nginx log to find out why.
+- Use the "test public key" button in the Web UI. On iOS this will cause a dialog about "trying to download a configuration profile" because it incorrectly identifies the public key as such. On a desktop browser it should display the file contents like this:
+  ```
+  -----BEGIN PUBLIC KEY-----
+  MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEcCTVZI7gyAGiVq2jdBjg4MOiXxsh
+  nxjvrm2M6uKfDEYS52ITVVbzqGMzzbKCO/tuu78432jU6Z96BNR8NSoRXg==
+  -----END PUBLIC KEY-----
+  ```
+
+### Session info error: BadParameter: invalid public key
+This may appear in the addon output if they key has not been enrolled in the vehicle. When you click the button to enroll it, the car should prompt you to "allow third party access to your vehicle."  If that doesn't happen, you may need to move within BLE range of the vehicle.  This was reported by one Android user.
+
+### login_required
+This usually means your refresh token has already been used. Unlike the old Owner API, refresh tokens may only be used once.  There is currently a bug in the Tesla integration reauth config flow which causes this. The solution is to delete the integration and add it back.
