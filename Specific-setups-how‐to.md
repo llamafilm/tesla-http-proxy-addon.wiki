@@ -45,15 +45,6 @@ customize:
   servers: nginx_proxy/*.conf
 ```
 
-5. Install **Tesla HTTP Proxy** addon. Configure it as below and then follow all the steps in the `DOCS` making sure to fill the `client_id` and `client_secret`.
-
-```yml
-client_id: ""
-client_secret: ""
-domain: tesla.example.com
-debug: false
-regenerate_auth: true
-region: Europe, Middle East, Africa
-```
+5. Install **Tesla HTTP Proxy** addon. Configure it making sure the domain is `tesla.example.com` and then follow all the steps in the `DOCS` making sure to fill the `client_id` and `client_secret`.
 
 6. Check on the **Cloudflare dashboard** that in the `SSL/TLS Edge Certificates` there's an active universal certificate for both `example.com` and `*.example.com`. Make sure that in the `SSL/TLS Overview` page the encryption mode is set to `Flexible`
