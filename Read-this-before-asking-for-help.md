@@ -8,7 +8,8 @@ This is expected to work with all other Tesla vehicles.  The Fleet API rollout i
 
 This has been tested with:
 - 2021 Model 3 in United States
-- 2023 Model 3 in Europe.
+- 2023 Model 3 in Europe
+- 2023 Model Y in Europe.
 
 If you see this error in Home Assistant log from the old API, this is a sure sign you need to start using the proxy.  There may be other types of error message too.
 
