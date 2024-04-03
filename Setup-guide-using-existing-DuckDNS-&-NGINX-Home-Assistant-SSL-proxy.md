@@ -1,5 +1,5 @@
 This guide covers the "Prerequisites" section of the official [DOCS.md](https://github.com/llamafilm/tesla-http-proxy-addon/blob/main/tesla_http_proxy/DOCS.md) in greater detail with specifics for use with [DuckDNS](https://github.com/home-assistant/addons/tree/master/duckdns) & [NGINX Home Assistant SSL proxy](https://github.com/home-assistant/addons/tree/master/nginx_proxy). 
-It assumes that your Home Assistant instance is already accessible securely via the above add-ons with Let's Encrypt enabled in the config for NGINX. 
+It assumes that your Home Assistant instance is already (or was/can be *) accessible securely via the above add-ons with Let's Encrypt enabled in the config for NGINX. 
 
 Please have the official DOCS open to refer to.
 
@@ -42,3 +42,7 @@ View the logs, success will have the following line in blue:
 >  NOTICE: Request application access with Tesla, then fill in credentials and restart addon.
 
 Continue as per the DOCS
+
+### *
+If your HA instance was accessible, but you now have DuckDNS and/or NGINX disabled for security reasons, please read on.
+Using a bogus domain in Nginx, and only the tesla domain in DuckDNS, should allow the tesla proxy to function without opening HA to the world.
