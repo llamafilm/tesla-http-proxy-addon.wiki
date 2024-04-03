@@ -1,5 +1,3 @@
-### Cloudflare Argo Tunnel
-
 Setting up Tesla HTTP Proxy through cloudflare involves the following steps (all the steps are made with the available addons in home assistant, nothing external. Also it avoids the necessity to open ports on the router):
 
 1. Install **Cloudflared** addon. Then configure like this and start the addon.
