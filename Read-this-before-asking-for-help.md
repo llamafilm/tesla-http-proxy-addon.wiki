@@ -15,11 +15,11 @@ If you see this error in Home Assistant log from the old API, this is a sure sig
 
 > DEBUG (MainThread) [teslajsonpy.connection] 403: {"response":null,"error":"Tesla Vehicle Command Protocol required, please refer to the documentation here: https://developer.tesla.com/docs/fleet-api#2023-10-09-rest-api-vehicle-commands-endpoint-deprecation-warning","error_description":""}
 
-### Can I use Nabu Casa?
-No, because they don't allow enough control over the networking *but* if you can use the Cloudflare add-on, someone [reported](https://github.com/llamafilm/tesla-http-proxy-addon/discussions/3#discussioncomment-8966310) it works. Using Cloudflare service requires you to own a private domain and transfer DNS authority to Cloudflare.
+### Can I use Nabu Casa? 
+You will still need to purchase a separate domain name because Nabu Casa doesn't allow enough control over the domain to host the public key.  But it should be possible to continue using Nabu Casa for regular Home Assistant access.  One user [reported](https://github.com/llamafilm/tesla-http-proxy-addon/discussions/3#discussioncomment-8966310) it works.
 
 ### Can I use CloudFlare Argo Tunnel?
-Yes. Search this repo, some users have written guides.
+Yes. See this [wiki page](https://github.com/llamafilm/tesla-http-proxy-addon/wiki/Cloudflare-Argo-Tunnel).
 
 ### Can I use DuckDNS?
 Yes, it will work the same as any other DNS provider.
@@ -36,6 +36,9 @@ This was tested with a 2021 Model 3 in the United States.  Other regions may req
 rm /share/nginx_proxy/nginx_tesla.conf /share/tesla/*
 ```
 - If you have an unusual SSL setup, you may need to customize the config file at `/share/nginx_proxy/nginx_tesla.conf`.  The only purpose of this file is to host the static public key.
+- The refresh token of the fleet-api is relatively short compared to the one for the one used for the old api. Make sure it is similar to this EU_03b5055f7daa4584f95d6169bd1237eaebe1603c2111e5ec3dbb1ea788cf2d21
+- Make sure to read open [discussions](https://github.com/llamafilm/tesla-http-proxy-addon/discussions) to see if anyone has similar problems to you.
+- Make sure to delete all the old files generated (both for certificates and Tesla HTTP Proxy under shared/tesla) when changing configuration, then rebuild them
 
 ## Common errors and potential causes
 
