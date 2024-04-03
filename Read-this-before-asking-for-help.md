@@ -68,6 +68,3 @@ This usually means your refresh token has already been used. Unlike the old Owne
 
 ### Unable to grant vehicle access to a third party at this time
 This may happen if you are not the owner of the vehicle.  See [this issue](https://github.com/teslamotors/vehicle-command/issues/203).
-
-## Specific setups guides
-[Wiki](https://github.com/llamafilm/tesla-http-proxy-addon/wiki/Specific-setups-how%E2%80%90to)
