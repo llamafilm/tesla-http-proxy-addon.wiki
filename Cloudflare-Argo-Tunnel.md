@@ -45,6 +45,8 @@ customize:
 
 5. Install **Tesla HTTP Proxy** addon. Configure it making sure the domain is `tesla.example.com` and then follow all the steps in the `DOCS` making sure to fill the `client_id` and `client_secret`.
 
-6. Check on the **Cloudflare dashboard** that in the `SSL/TLS Edge Certificates` there's an active universal certificate for both `example.com` and `*.example.com`. Make sure that in the `SSL/TLS Overview` page the encryption mode is set to `Flexible`
+6. Check on the **Cloudflare dashboard** that in the `SSL/TLS Edge Certificates` there's an active universal certificate for both `example.com` and `*.example.com`. Make sure that in the `SSL/TLS Overview` page the encryption mode is set to `Flexible`. 
 
-7. Verify that the name "homeassistant-internal.example.com" can be resolved from your local network. If it doesn't work, start of Tesla HTTP proxy will end up in a "FATAL: Fix Public Key before proceeding" error. In this case check if "DNS rebind protection" is activated in your internet access router. If it's active add "homeassistant-internal.example.com" as an exception.
+7. Check your cloudflare WAF settings to ensure that tesla.example.com is not blocked such (e.g. Geofence). This will cause error 403 Forbidden during oAuth generation due to public key not accessible. When adding key to your vehicle in the Tesla app you may get the error "Unable to Share Vehicle - This third party isn't registered with Tesla. We can't grant them access at this time."
+
+8. Verify that the name "homeassistant-internal.example.com" can be resolved from your local network. If it doesn't work, start of Tesla HTTP proxy will end up in a "FATAL: Fix Public Key before proceeding" error. In this case check if "DNS rebind protection" is activated in your internet access router. If it's active add "homeassistant-internal.example.com" as an exception.
